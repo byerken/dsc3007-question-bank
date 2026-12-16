@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSC3007 Final Question Bank</title>
+<meta name="claude:search" content="A 200-question self-test bank for an advanced statistics final exam, covering probability, random variables, moment generating functions, convergence, the central limit theorem, maximum likelihood, Cramér-Rao efficiency, sufficiency, hypothesis tests and likelihood ratio tests. Each question has a source tag, difficulty dots, an optional hint and a worked solution behind buttons, with done and flag marks, topic filters, search and a progress bar. Works like a problem workbook or flashcard deck.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--card:light-dark(#ffffff,#171717);--ink:light-dark(#111,#ececec);--mut:light-dark(#5a5a5a,#a0a0a0);--line:light-dark(#d9d9d9,#2c2c2c);--acc:light-dark(#c8002a,#ff4d6a);--accs:light-dark(#fbe9ec,#2a1519);--flag:light-dark(#a35a00,#f0a748);--ok:light-dark(#1c6b3a,#6fd398)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.top{padding:26px max(4vw,14px) 12px;max-width:1000px;margin:0 auto;display:grid;gap:10px;border-top:8px solid var(--ink)}
+.top h1{margin:0;font:800 clamp(32px,5vw,50px)/1.05 Archivo,sans-serif;font-stretch:112%;text-wrap:balance}
+.top p{margin:0;color:var(--mut);max-width:72ch}
+.top a{color:var(--acc)}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:15px;color:var(--mut)}
+.bar{height:10px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.nums{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<header class="top">
+  <h1>200 questions to the DSC3007 final</h1>
+  <p>Built from Lectures 1–11, Homeworks 1–2 and Tutorials 1–11, in the course's order: probability, random variables, mgfs, convergence, CLT, Gamma/χ²/t, MLE, efficiency, sufficiency, testing and LRTs. Each card names where its idea comes from (e.g. <b>HW2 Q4</b>, <b>Tut 6 Ex 1</b>). Numbers are new, so this is fresh practice, not a re-read. Every numeric answer was checked by computer.</p>
+  <div class="meter"><span id="mtxt" class="nums">Loading questions…</span><span class="bar"><i id="mbar"></i></span><span id="mflag" class="nums"></span></div>
+</header>
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.ctl-in{max-width:1000px;margin:0 auto;padding:8px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip span{color:var(--mut);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit}
+.ctl select,.ctl input[type=search]{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.ctl input[type=search]{flex:1 1 200px}
+.ctl .btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;font-weight:600}
+.ctl .btn[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#140306)}
+@media(max-width:600px){.ctl{position:static}}
+</style>
+<nav class="ctl" aria-label="Filters"><div class="ctl-in">
+  <div class="chips" id="chips" role="group" aria-label="Topic"></div>
+  <select id="st" aria-label="Status"><option value="all">All questions</option><option value="todo">Not done</option><option value="done">Done</option><option value="flag">Flagged</option></select>
+  <select id="df" aria-label="Difficulty"><option value="0">Any difficulty</option><option value="1">● warm-up</option><option value="2">●● exam level</option><option value="3">●●● hard</option></select>
+  <select id="kd" aria-label="Type"><option value="">Any type</option><option value="compute">Compute</option><option value="prove">Prove / derive</option><option value="concept">Concept</option></select>
+  <input type="search" id="q" placeholder="Search: delta method, Welch, sufficient…" aria-label="Search questions">
+  <button class="btn" id="showall" aria-pressed="false" type="button">Show all solutions</button>
+  <button class="btn" id="rnd" type="button">Random question</button>
+</div></nav>
+<style>
+main{max-width:1000px;margin:0 auto;padding:10px max(4vw,14px) 40px}
+.grp{margin:30px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:8px}
+.grp h2{margin:0;font:800 26px/1.1 Archivo,sans-serif;font-stretch:112%}
+.grp span{color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px;scroll-margin-top:130px}
+.card.done{border-left:5px solid var(--ok)}
+.card.flag{border-left:5px solid var(--flag)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}
+.meta .id{font:800 17px Archivo,sans-serif;color:var(--ink)}
+.tag{background:var(--accs);color:var(--acc);border-radius:4px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.tag.t{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.dots{letter-spacing:1px;color:var(--acc)}
+.q p,.ans p{margin:0 0 8px}
+.q ul,.ans ul{margin:0 0 8px;padding-left:22px}
+.ans{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.ans.hint{background:var(--accs);border:0;border-radius:6px;padding:8px 12px}
+.ans h4{margin:0 0 4px;font:800 14px Archivo,sans-serif;color:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts button{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px}
+.acts button[aria-pressed=true].d{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#08160d)}
+.acts button[aria-pressed=true].f{background:var(--flag);border-color:var(--flag);color:light-dark(#fff,#1a1004)}
+.km.kd{display:block;margin:6px 0;overflow-x:auto;overflow-y:hidden}
+.katex{font-size:1.05em}
+.katex-display{margin:.4em 0}
+.q,.ans{overflow-x:auto}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+</style>
+<main id="list" aria-live="polite"><p class="empty">Loading questions…</p></main>
+<style>
+.cov{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.cov h2{font:800 28px/1.1 Archivo,sans-serif;font-stretch:112%;margin:10px 0 6px;border-top:3px solid var(--ink);padding-top:8px}
+.cov p{color:var(--mut);max-width:75ch}
+.cov table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+.cov th,.cov td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.cov th{background:var(--accs)}
+.cov td.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<section class="cov" id="coverage">
+  <h2>How the 200 cover the course</h2>
+  <p>Roughly in proportion to lecture time, weighted toward what the final review emphasises (convergence, CLT, MLE, Cramér–Rao, sufficiency, LRT). The final third of each topic is exam level or harder. If you can do every ●● and ●●● card without the hint, you have covered every result in the review lecture.</p>
+  <table class="stack"><thead><tr><th>Topic</th><th>Questions</th><th>Sources used</th></tr></thead><tbody id="covb"></tbody></table>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+const KEY='dsc3007-final-bank-v1';
+const SHORT={L1A:'Probability & counting',L1B:'Conditional & Bayes',L2:'Random variables',L3:'MGFs & distributions',L4:'Conv. in probability',L5:'Conv. in distribution',L6:'CLT',L6G:'Gamma, χ², t, F',L7M:'MLE',L7E:'Efficiency & CRLB',L8:'Sufficiency',L9:'Testing & power',L10:'LRT & t-tests'};
+let S={done:{},flag:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.done=o.done||{};S.flag=o.flag||{};}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let D=null, lec='all', open={}, showAll=false;
+const NAMES={};
+function tex(root){
+  if(!window.katex)return;
+  root.querySelectorAll('.km:not([data-r])').forEach(el=>{try{katex.render(el.textContent,el,{displayMode:el.classList.contains('kd'),throwOnError:false})}catch(e){}el.dataset.r=1});
+}
+fetch('bank.json').then(r=>r.json()).then(d=>{D=d;d.groups.forEach(g=>NAMES[g.code]=g.title);chips();cov();render();}).catch(()=>{$('list').innerHTML='<p class="empty">Could not load the questions. Reload the page.</p>'});
+function chips(){
+  const all=[{code:'all',n:D.qs.length}].concat(D.groups);
+  $('chips').innerHTML=all.map(g=>`<button class="chip" type="button" data-l="${g.code}" aria-pressed="${g.code===lec}">${g.code==='all'?'All':SHORT[g.code]} <span>${g.n}</span></button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{lec=b.dataset.l;$('chips').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+}
+function visible(){
+  const st=$('st').value, df=+$('df').value, kd=$('kd').value, term=$('q').value.trim().toLowerCase();
+  return D.qs.filter(q=>(lec==='all'||q.lec===lec)&&(!df||q.diff===df)&&(!kd||q.kind===kd)&&
+    (st==='all'||(st==='done'&&S.done[q.id])||(st==='todo'&&!S.done[q.id])||(st==='flag'&&S.flag[q.id]))&&
+    (!term||q.plain.includes(term)||q.src.toLowerCase().includes(term)||q.id.toLowerCase()===term));
+}
+function card(q){
+  const o=open[q.id]||{}, sol=showAll||o.s;
+  const dots='●'.repeat(q.diff)+'○'.repeat(3-q.diff);
+  return `<article class="card${S.done[q.id]?' done':''}${S.flag[q.id]?' flag':''}" id="${q.id}">
+  <div class="meta"><span class="id">${q.id}</span><span class="tag t">${q.sec}</span><span class="tag" title="Where the idea comes from">${q.src}</span><span class="dots" title="Difficulty">${dots}</span><span>${q.kind}</span></div>
+  <div class="q">${q.q}</div>
+  ${o.h&&q.h?`<div class="ans hint"><h4>Hint</h4>${q.h}</div>`:''}
+  ${sol?`<div class="ans"><h4>Solution</h4>${q.s}</div>`:''}
+  <div class="acts">${q.h?`<button type="button" data-a="h" data-id="${q.id}" aria-pressed="${!!o.h}">${o.h?'Hide hint':'Hint'}</button>`:''}
+  <button type="button" data-a="s" data-id="${q.id}" aria-pressed="${!!sol}">${sol?'Hide solution':'Solution'}</button>
+  <button type="button" class="d" data-a="d" data-id="${q.id}" aria-pressed="${!!S.done[q.id]}">${S.done[q.id]?'Done ✓':'Mark done'}</button>
+  <button type="button" class="f" data-a="f" data-id="${q.id}" aria-pressed="${!!S.flag[q.id]}">${S.flag[q.id]?'Flagged':'Flag to revisit'}</button></div>
+  </article>`;
+}
+function render(){
+  if(!D)return;
+  const v=visible(); let html='', g=null;
+  for(const q of v){ if(q.lec!==g){g=q.lec;const n=v.filter(x=>x.lec===g).length;html+=`<div class="grp" id="grp-${g}"><h2>${NAMES[g]}</h2><span>${n} question${n>1?'s':''}</span></div>`;} html+=card(q); }
+  $('list').innerHTML=html||'<p class="empty">No questions match these filters.</p>';
+  tex($('list')); meter();
+}
+function meter(){
+  const t=D.qs.length, d=D.qs.filter(q=>S.done[q.id]).length, f=D.qs.filter(q=>S.flag[q.id]).length;
+  $('mtxt').textContent=`${d} of ${t} done`; $('mbar').style.width=(100*d/t)+'%'; $('mflag').textContent=f?`${f} flagged`:'';
+}
+function rerenderCard(id){const q=D.qs.find(x=>x.id===id);const el=document.getElementById(id);if(q&&el){el.outerHTML=card(q);tex(document.getElementById(id));}meter();}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]'); if(!b)return; const id=b.dataset.id, a=b.dataset.a;
+  open[id]=open[id]||{};
+  if(a==='h')open[id].h=!open[id].h;
+  if(a==='s')open[id].s=!(showAll||open[id].s);
+  if(a==='d'){if(S.done[id])delete S.done[id];else S.done[id]=1;save();}
+  if(a==='f'){if(S.flag[id])delete S.flag[id];else S.flag[id]=1;save();}
+  if(a==='s'&&showAll){showAll=false;$('showall').setAttribute('aria-pressed','false');$('showall').textContent='Show all solutions';render();return;}
+  rerenderCard(id); const nb=document.querySelector(`#${CSS.escape(id)} button[data-a="${a}"]`); if(nb)nb.focus();
+});
+['st','df','kd'].forEach(i=>$(i).addEventListener('change',render));
+$('q').addEventListener('input',render);
+$('showall').addEventListener('click',()=>{showAll=!showAll;open={};$('showall').setAttribute('aria-pressed',String(showAll));$('showall').textContent=showAll?'Hide all solutions':'Show all solutions';render();});
+$('rnd').addEventListener('click',()=>{const v=visible().filter(q=>!S.done[q.id]);const pool=v.length?v:visible();if(!pool.length)return;const q=pool[Math.floor(Math.random()*pool.length)];const el=document.getElementById(q.id);if(el){el.scrollIntoView({block:'start'});el.querySelector('button').focus({preventScroll:true});}});
+function cov(){
+  $('covb').innerHTML=D.groups.map(g=>{const qs=D.qs.filter(q=>q.lec===g.code);
+    const srcs=[...new Set(qs.map(q=>q.src.split(/ §| Example| Theorem| Lemma| Ex | Q\d/)[0].replace(/ .*/,'')))];
+    const hw=[...new Set(qs.map(q=>q.src).filter(s=>/^(HW|Tut)/.test(s)))];
+    return `<tr><td>${NAMES[g.code]}</td><td class="n">${qs.length}</td><td>${[...new Set(srcs.filter(s=>/^L/.test(s)))].join(', ')}${hw.length?' · '+hw.join(', '):''}</td></tr>`}).join('');
+}
+}
+</script>
+</body>
+</html>
