@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSC3007 Final Question Bank</title>
-<meta name="claude:search" content="A 200-question self-test bank for an advanced statistics final exam, covering probability, random variables, moment generating functions, convergence, the central limit theorem, maximum likelihood, Cramér-Rao efficiency, sufficiency, hypothesis tests and likelihood ratio tests. Each question has a source tag, difficulty dots, an optional hint and a worked solution behind buttons, with done and flag marks, topic filters, search and a progress bar. Works like a problem workbook or flashcard deck.">
+<meta name="claude:search" content="A 200-question self-test bank for an advanced statistics final exam, covering probability, random variables, moment generating functions, convergence, the central limit theorem, maximum likelihood, Cramér-Rao efficiency, sufficiency, hypothesis tests and likelihood ratio tests. Each question has a source tag, difficulty dots, an optional hint and a worked solution behind buttons, with done and flag marks, topic filters, search and a progress bar. Works like a problem workbook or flashcard deck. It also has exam-focused tutorials for the later topics (CLT, Gamma and chi-square, MLE, Cramér-Rao, sufficiency, testing, likelihood ratio tests) with step-by-step solving recipes, worked exam questions with hidden solutions, common traps and links to practice questions.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
@@ -28,10 +28,16 @@ button,input,select{font:inherit;color:inherit}
 .bar{height:10px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);width:0}
 .nums{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tab{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600}
+.tab span{color:var(--mut);font-weight:400;font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab[aria-selected=true] span{color:inherit;opacity:.8}
 </style>
 <header class="top">
   <h1>200 questions to the DSC3007 final</h1>
   <p>Built from Lectures 1–11, Homeworks 1–2 and Tutorials 1–11, in the course's order: probability, random variables, mgfs, convergence, CLT, Gamma/χ²/t, MLE, efficiency, sufficiency, testing and LRTs. Each card names where its idea comes from (e.g. <b>HW2 Q4</b>, <b>Tut 6 Ex 1</b>). Numbers are new, so this is fresh practice, not a re-read. Every numeric answer was checked by computer.</p>
+  <div class="tabs" role="tablist"><a class="tab" id="tabT" role="tab" href="#tutorials">Exam tutorials <span>7 topics, Q99–200</span></a><a class="tab" id="tabQ" role="tab" href="#questions">Questions <span>200</span></a></div>
   <div class="meter"><span id="mtxt" class="nums">Loading questions…</span><span class="bar"><i id="mbar"></i></span><span id="mflag" class="nums"></span></div>
 </header>
 <style>
@@ -48,6 +54,7 @@ button,input,select{font:inherit;color:inherit}
 .ctl .btn[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#140306)}
 @media(max-width:600px){.ctl{position:static}}
 </style>
+<div id="qview">
 <nav class="ctl" aria-label="Filters"><div class="ctl-in">
   <div class="chips" id="chips" role="group" aria-label="Topic"></div>
   <select id="st" aria-label="Status"><option value="all">All questions</option><option value="todo">Not done</option><option value="done">Done</option><option value="flag">Flagged</option></select>
@@ -101,6 +108,49 @@ main{max-width:1000px;margin:0 auto;padding:10px max(4vw,14px) 40px}
   <p>Roughly in proportion to lecture time, weighted toward what the final review emphasises (convergence, CLT, MLE, Cramér–Rao, sufficiency, LRT). The final third of each topic is exam level or harder. If you can do every ●● and ●●● card without the hint, you have covered every result in the review lecture.</p>
   <table class="stack"><thead><tr><th>Topic</th><th>Questions</th><th>Sources used</th></tr></thead><tbody id="covb"></tbody></table>
 </section>
+</div>
+<style>
+#tview{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.tnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(4vw,14px));padding:8px max(4vw,14px)}
+.tchip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.tnav .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:600px){.tnav{position:static}}
+.thead{margin:22px 0 6px;border-top:3px solid var(--ink);padding-top:10px}
+.thead h2{margin:0;font:800 clamp(28px,4.4vw,40px)/1.05 Archivo,sans-serif;font-stretch:112%}
+.thead p{margin:6px 0 0;color:var(--mut)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;font-size:15px}
+.toc a{color:var(--acc)}
+.tsec{scroll-margin-top:70px}
+.tsec h3{font:800 22px/1.15 Archivo,sans-serif;margin:28px 0 8px}
+.tsec p,.tsec li{max-width:76ch}
+.tsec ol,.tsec ul{padding-left:24px;margin:0 0 10px}
+.tsec li{margin:3px 0}
+.tw{overflow-x:auto;margin:8px 0 12px}
+.tw table{border-collapse:collapse;min-width:100%;font-size:15.5px}
+.tw th,.tw td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tw th{background:var(--accs)}
+.call{border-left:5px solid var(--acc);background:var(--accs);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0}
+.call.tip{border-color:var(--ok);background:light-dark(#e9f5ee,#13251a)}
+.call b{margin-right:4px}
+details.sol{border:1px solid var(--line);border-radius:6px;margin:6px 0 18px;background:var(--card)}
+details.sol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600;color:var(--acc)}
+details.sol>div{padding:4px 14px 10px;border-top:1px dashed var(--line)}
+.prac{display:grid;gap:8px;margin:8px 0}
+.prow{display:grid;grid-template-columns:9.5em 1fr;gap:8px;align-items:start}
+@media(max-width:600px){.prow{grid-template-columns:1fr}}
+.plab{font-weight:600;padding-top:8px}
+.pch{display:flex;flex-wrap:wrap;gap:6px}
+.qchip{min-height:40px;min-width:58px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums;background:var(--card)}
+.qchip.done{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#08160d)}
+.qchip.flag{border-color:var(--flag);box-shadow:inset 0 -3px 0 var(--flag)}
+.tnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;border-top:3px solid var(--ink);padding-top:12px}
+.tnext a{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.grp a.tl{font-size:15px;color:var(--acc);font-weight:600}
+</style>
+<div id="tview" hidden>
+  <nav class="tnav" aria-label="Tutorial topics"><div class="chips" id="tchips"></div></nav>
+  <article id="tbody"><p class="empty">Loading tutorials…</p></article>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
 <script>
 {
@@ -116,7 +166,31 @@ function tex(root){
   if(!window.katex)return;
   root.querySelectorAll('.km:not([data-r])').forEach(el=>{try{katex.render(el.textContent,el,{displayMode:el.classList.contains('kd'),throwOnError:false})}catch(e){}el.dataset.r=1});
 }
-fetch('bank.json').then(r=>r.json()).then(d=>{D=d;d.groups.forEach(g=>NAMES[g.code]=g.title);chips();cov();render();}).catch(()=>{$('list').innerHTML='<p class="empty">Could not load the questions. Reload the page.</p>'});
+let T=null,tcode=null;
+Promise.all([fetch('bank.json').then(r=>r.json()),fetch('tut.json').then(r=>r.json()).catch(()=>[])]).then(([d,t])=>{D=d;T=t;d.groups.forEach(g=>NAMES[g.code]=g.title);chips();cov();route();}).catch(()=>{$('list').innerHTML='<p class="empty">Could not load the questions. Reload the page.</p>'});
+function setView(v){$('qview').hidden=v!=='q';$('tview').hidden=v!=='t';$('tabQ').setAttribute('aria-selected',String(v==='q'));$('tabT').setAttribute('aria-selected',String(v==='t'));}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(/^tut-/.test(h)||h==='tutorials'){const c=h.replace(/^tut-/,'');showTut(T.find(x=>x.code===c)?c:T[0].code);return;}
+  setView('q');
+  if(/^Q\d{3}$/.test(h)){const q=D.qs.find(x=>x.id===h);if(q){lec=q.lec;$('st').value='all';$('df').value='0';$('kd').value='';$('q').value='';$('chips').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===lec)));render();const el=document.getElementById(h);if(el){el.scrollIntoView({block:'start'});el.style.outline='3px solid var(--acc)';setTimeout(()=>{el.style.outline=''},1600);}return;}}
+  render();
+}
+function showTut(code){
+  if(!T||!T.length)return;
+  tcode=code;setView('t');const i=T.findIndex(x=>x.code===code),t=T[i];
+  $('tchips').innerHTML=T.map(x=>`<a class="chip tchip" href="#tut-${x.code}" aria-pressed="${x.code===code}">${SHORT[x.code]} <span>&nbsp;${x.range.replace('Q','')}</span></a>`).join('');
+  const prev=T[i-1],next=T[i+1];
+  $('tbody').innerHTML=`<header class="thead"><h2>${t.title}</h2><p>Questions ${t.range} · read this, then work the practice path at the bottom.</p></header>
+  <nav class="toc" aria-label="Sections">${t.secs.map(s=>`<a href="#tut-${t.code}" data-sec="${t.code}-${s.id}">${s.h}</a>`).join('')}</nav>
+  ${t.secs.map(s=>`<section class="tsec" id="${t.code}-${s.id}"><h3>${s.h}</h3>${s.html}</section>`).join('')}
+  <nav class="tnext">${prev?`<a href="#tut-${prev.code}">← ${prev.title}</a>`:'<span></span>'}${next?`<a href="#tut-${next.code}">${next.title} →</a>`:`<a href="#questions">Back to the questions →</a>`}</nav>`;
+  paintChips();tex($('tbody'));const ac=$('tchips').querySelector('[aria-pressed=true]');if(ac)$('tchips').scrollLeft=ac.offsetLeft-$('tchips').clientWidth/2+ac.clientWidth/2;
+  window.scrollTo(0,$('tview').offsetTop-10);
+}
+function paintChips(){document.querySelectorAll('.qchip').forEach(a=>{const id=a.dataset.q;a.classList.toggle('done',!!S.done[id]);a.classList.toggle('flag',!!S.flag[id]);a.title=S.done[id]?'Done':'Not done yet';});}
+$('tbody').addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(a){e.preventDefault();const el=document.getElementById(a.dataset.sec);if(el)el.scrollIntoView({block:'start'});}});
+window.addEventListener('hashchange',route);
 function chips(){
   const all=[{code:'all',n:D.qs.length}].concat(D.groups);
   $('chips').innerHTML=all.map(g=>`<button class="chip" type="button" data-l="${g.code}" aria-pressed="${g.code===lec}">${g.code==='all'?'All':SHORT[g.code]} <span>${g.n}</span></button>`).join('');
@@ -145,7 +219,7 @@ function card(q){
 function render(){
   if(!D)return;
   const v=visible(); let html='', g=null;
-  for(const q of v){ if(q.lec!==g){g=q.lec;const n=v.filter(x=>x.lec===g).length;html+=`<div class="grp" id="grp-${g}"><h2>${NAMES[g]}</h2><span>${n} question${n>1?'s':''}</span></div>`;} html+=card(q); }
+  for(const q of v){ if(q.lec!==g){g=q.lec;const n=v.filter(x=>x.lec===g).length;const hasT=T&&T.some(x=>x.code===g);html+=`<div class="grp" id="grp-${g}"><h2>${NAMES[g]}</h2><span>${n} question${n>1?'s':''}</span>${hasT?`<a class="tl" href="#tut-${g}">Read the exam tutorial →</a>`:''}</div>`;} html+=card(q); }
   $('list').innerHTML=html||'<p class="empty">No questions match these filters.</p>';
   tex($('list')); meter();
 }
